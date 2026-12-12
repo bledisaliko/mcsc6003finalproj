@@ -1,0 +1,26 @@
+PASS first-run setup screen shown
+PASS invalid credentials rejected with generic message
+PASS password policy feedback shown
+PASS registration succeeded and returned to login
+PASS standard user dashboard
+PASS user nav hides audit and admin
+PASS empty file list state shown
+PASS upload quarterly_report.txt
+PASS upload tamper_test.txt
+PASS download content matches original
+PASS vault blob is not plaintext
+PASS tampered file blocked, no plaintext written
+PASS integrity warning dialog raised
+PASS admin nav includes audit + user management
+PASS admin denied decrypting another user's file
+PASS admin created auditor account
+PASS audit chain verified intact
+PASS audit filter shows integrity failure
+PASS auditor nav is read-only
+PASS auditor sees metadata for all files
+PASS audit tampering detected in GUI
+PASS expired session returns to login
+PASS lockout message shown even with correct password
+PASS restart: file still decrypts
+
+24/24 GUI checks passed

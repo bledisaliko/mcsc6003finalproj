@@ -1,0 +1,38 @@
+erDiagram
+    users ||--o{ files : owns
+    users {
+        TEXT user_id PK
+        TEXT username UK "lower-case canonical"
+        TEXT password_hash "Argon2id"
+        BLOB kek_salt "16 bytes"
+        TEXT role "CHECK admin|user|auditor"
+        INTEGER failed_attempts
+        REAL locked_until
+        REAL created_at
+    }
+    files {
+        TEXT file_id PK
+        TEXT storage_id UK "vault blob name"
+        TEXT owner_id FK
+        TEXT original_name
+        TEXT file_type
+        INTEGER size
+        TEXT sha256 "64 hex"
+        BLOB enc_nonce
+        BLOB wrapped_dek "DEK || tag, wrapped with KEK"
+        BLOB wrap_nonce
+        INTEGER key_version
+        INTEGER aad_version
+        REAL created_at
+    }
+    audit_log {
+        INTEGER seq PK "contiguous"
+        REAL ts
+        TEXT actor_id
+        TEXT action
+        TEXT outcome
+        TEXT file_id
+        TEXT details "sanitized, ≤200 chars"
+        TEXT prev_mac
+        TEXT mac "HMAC-SHA256"
+    }

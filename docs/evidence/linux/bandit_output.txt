@@ -1,0 +1,41 @@
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.3
+Run started:2026-12-12 16:27:13.100099+00:00
+
+Test results:
+>> Issue: [B105:hardcoded_password_string] Possible hardcoded password: 'UPDATE users SET password_hash = ? WHERE user_id = ?'
+   Severity: Low   Confidence: Medium
+   CWE: CWE-259 (https://cwe.mitre.org/data/definitions/259.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html
+   Location: ./database.py:104:4
+103	_UPDATE_USER_SQL = {
+104	    "password_hash": "UPDATE users SET password_hash = ? WHERE user_id = ?",
+105	    "role": "UPDATE users SET role = ? WHERE user_id = ?",
+106	    "failed_attempts": "UPDATE users SET failed_attempts = ? WHERE user_id = ?",
+107	    "locked_until": "UPDATE users SET locked_until = ? WHERE user_id = ?",
+108	}
+109	
+110	
+
+--------------------------------------------------
+
+Code scanned:
+	Total lines of code: 3784
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 1
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 1
+		High: 0
+Files skipped (0):

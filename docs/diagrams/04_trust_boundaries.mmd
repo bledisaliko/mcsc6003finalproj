@@ -1,0 +1,22 @@
+flowchart LR
+    subgraph U["Untrusted"]
+        USER[Local user input<br/>usernames, passwords, file names,<br/>file bytes, chosen paths]
+        DISK[(Data folder at rest<br/>can be read/edited while app is closed)]
+    end
+    subgraph T["Trusted: FileSecure process"]
+        GUI[GUI<br/>display only]
+        SVC[Service layer<br/>auth · RBAC · validation · FileService · AuditLog]
+        MEM[(Memory only<br/>session KEK, DEKs, plaintext)]
+    end
+    subgraph PS["Protected persistent storage (%LOCALAPPDATA%\\FileSecure)"]
+        DB[(db/ SQLite<br/>hashes, wrapped DEKs, metadata, audit rows)]
+        VAULT[(vault/ ciphertext only)]
+        KEYS[(keys/ audit HMAC key + head)]
+    end
+    USER -->|boundary 1: validated + authorized| GUI
+    GUI -->|token + request| SVC
+    SVC <--> MEM
+    SVC -->|boundary 2: only wrapped keys,<br/>ciphertext, MACs leave memory| DB
+    SVC --> VAULT
+    SVC --> KEYS
+    DISK -. tampering detected by GCM tag,<br/>SHA-256, AAD and audit HMAC .-> SVC

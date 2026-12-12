@@ -1,0 +1,39 @@
+flowchart TB
+    subgraph P["Presentation layer — gui/ package (Bledar)"]
+        GUI["CustomTkinter window<br/>Setup · Login · Register · Dashboard · Files · Upload · Audit · Users<br/>no security decisions"]
+    end
+    subgraph S["Application / service layer"]
+        APP["app_context.FileSecureApp (Bledar)<br/>composition root + GUI facade"]
+        AUTH["auth.AuthService (Bilgehan)<br/>Argon2id, lockout, sessions, KEK,<br/>require_permission"]
+        RBAC["rbac.py (Bilgehan)<br/>deny-by-default matrix"]
+        VAL["validation.py (Bilgehan)<br/>input allow-lists, safe_vault_path"]
+        FS["file_service.FileService (Dumith)<br/>upload / list / download / delete"]
+    end
+    subgraph C["Cryptographic layer (Dumith)"]
+        CR["crypto.py<br/>AES-256-GCM, DEK wrap/unwrap, AAD"]
+        IN["integrity.py<br/>SHA-256, constant-time compare"]
+    end
+    subgraph D["Storage layer (Bledar)"]
+        DB[("database.py → SQLite<br/>users · files · audit_log")]
+        V[("storage.Vault<br/>vault/blob_&lt;hex&gt; ciphertext")]
+        AU["audit.AuditLog<br/>HMAC-SHA256 chain"]
+        K[("keys/audit.key<br/>keys/audit.head")]
+    end
+    GUI -->|session token + request| APP
+    APP --> AUTH
+    APP --> FS
+    APP --> AU
+    AUTH --> RBAC
+    AUTH --> VAL
+    AUTH -->|UserStore| DB
+    AUTH -->|record_event| AU
+    FS -->|require_permission| AUTH
+    FS -->|validate_file| VAL
+    FS --> CR
+    FS --> IN
+    FS -->|FileRecordStore| DB
+    FS -->|StorageService| V
+    FS -->|record_event| AU
+    AU -->|rows| DB
+    AU -->|key + head anchor| K
+    V -->|safe_vault_path| VAL

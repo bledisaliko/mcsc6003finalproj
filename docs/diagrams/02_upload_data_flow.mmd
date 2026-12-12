@@ -1,0 +1,18 @@
+flowchart TD
+    A["1 · User picks a file<br/>(Upload page)"] --> B["2 · require_permission(upload)<br/>valid session + role"]
+    B -->|denied| X1["Denied: audit failure,<br/>nothing stored"]
+    B --> C["3 · validate_file<br/>name · type · ≤ 25 MiB"]
+    C -->|invalid| X1
+    C --> D["4 · SHA-256 of plaintext<br/>+ new 256-bit DEK + nonce"]
+    D --> E["5 · AES-256-GCM encrypt<br/>AAD = file id, owner, name, storage id"]
+    E --> F["6 · Wrap DEK with session KEK<br/>(KEK only in memory)"]
+    F --> G["7 · Save ciphertext<br/>vault/blob_&lt;hex&gt;"]
+    G --> H["8 · Save metadata in SQLite<br/>wrapped DEK, nonces, hash"]
+    H -->|DB error| X2["Delete blob,<br/>StorageError"]
+    H --> I["9 · Audit upload success<br/>(HMAC chain)"]
+    I -->|audit unavailable| X3["Roll back metadata + blob,<br/>AuditUnavailable"]
+    I --> J["10 · Show file id + SHA-256"]
+    classDef bad fill:#fdecec,stroke:#e5484d,color:#5a1a1a;
+    classDef good fill:#e7f6ee,stroke:#22a06b,color:#0f3d26;
+    class X1,X2,X3 bad;
+    class J good;

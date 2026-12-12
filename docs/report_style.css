@@ -1,0 +1,32 @@
+/* Print stylesheet for docs/PROJECT_REPORT.md -> PROJECT_REPORT.pdf (tools/build_report.sh). */
+@page { size: Letter; margin: 2cm 2cm 2.2cm 2cm;
+        @bottom-center { content: counter(page); font-size: 9pt; color: #667; } }
+body { font-family: "DejaVu Sans", "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45;
+       color: #1d2433; max-width: none; margin: 0; }
+h1, h2, h3 { color: #0B1220; line-height: 1.2; }
+h2 { font-size: 15pt; border-bottom: 2px solid #2F6FEB; padding-bottom: 3px; margin-top: 22px;
+     break-after: avoid; }
+h3 { font-size: 12pt; break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+code { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9pt; background: #eef2f8;
+       padding: 0 3px; border-radius: 3px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.5pt; break-inside: avoid; }
+th { background: #17223A; color: #fff; text-align: left; padding: 5px 7px; }
+td { border-bottom: 1px solid #d5dbe6; padding: 4px 7px; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f7fb; }
+figure { margin: 12px 0 16px; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; border: 1px solid #d5dbe6; }
+figcaption { font-size: 9pt; color: #4a5568; margin-top: 4px; font-style: italic; }
+img.wide { max-height: 15cm; }
+img.medium { max-height: 13cm; }
+img.tall { max-height: 20.5cm; }
+.shots figure img { max-height: 9.2cm; }
+header#title-block-header { display: none; }
+.cover { height: 23.5cm; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         text-align: center; break-after: page; }
+.cover-logo { width: 110px; border: none; }
+.cover-title { font-size: 40pt; margin: 14px 0 4px; color: #0B1220; border: none; }
+.cover-subtitle { font-size: 15pt; color: #2F6FEB; max-width: 14cm; margin: 0 0 26px; }
+.cover-meta { font-size: 11pt; color: #4a5568; margin: 3px 0; }
+.cover-team { width: 15cm; margin-top: 30px; font-size: 10pt; }
+.toc-page { break-after: page; font-size: 11pt; line-height: 1.9; }

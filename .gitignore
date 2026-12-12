@@ -1,0 +1,54 @@
+# Python environments
+.venv/
+venv/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE configuration
+.idea/
+.vscode/
+
+# Packaging output
+build/
+dist/
+
+# Submission archives (the final folder lives beside the project)
+submission/
+FileSecure_Final/
+
+# Original backups (kept outside the project)
+_baseline_original/
+_backups/
+
+# Secrets and private runtime data (never commit)
+.env
+*.key
+*.pem
+*.head
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+vault/
+demo_data/
+demo_samples/
+data/
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Superseded by the gui/ package
+/gui.py

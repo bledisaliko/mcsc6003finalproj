@@ -1,0 +1,17 @@
+flowchart TD
+    A["1 · User selects file<br/>and destination"] --> B["2 · require_permission(download, file_id)<br/>session + role + ownership"]
+    B -->|denied| X1["PermissionDenied<br/>audit: denied · GUI: Access denied"]
+    B --> C["3 · Load metadata (SQLite)<br/>+ ciphertext (vault)"]
+    C --> D["4 · Unwrap DEK with session KEK<br/>GCM checks wrap + AAD"]
+    D -->|fail| X2["IntegrityFailure<br/>nothing written · audit integrity_failure<br/>red warning · status FAILED"]
+    D --> E["5 · AES-256-GCM decrypt<br/>tag + AAD check"]
+    E -->|fail| X2
+    E --> F["6 · Recompute SHA-256<br/>constant-time compare"]
+    F -->|mismatch| X2
+    F --> G["7 · Audit download success<br/>before release"]
+    G -->|audit unavailable| X3["AuditUnavailable<br/>nothing written"]
+    G --> H["8 · Write temp file → os.replace<br/>status Verified"]
+    classDef bad fill:#fdecec,stroke:#e5484d,color:#5a1a1a;
+    classDef good fill:#e7f6ee,stroke:#22a06b,color:#0f3d26;
+    class X1,X2,X3 bad;
+    class H good;

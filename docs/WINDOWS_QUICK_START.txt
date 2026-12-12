@@ -1,0 +1,24 @@
+FileSecure 1.0.0 - Quick Start (Windows)
+========================================
+
+1. Keep this folder together. Double-click FileSecure.exe.
+   (SmartScreen: "More info" -> "Run anyway"; the app is not code-signed.)
+
+2. FIRST RUN: create the administrator account on the setup screen.
+   No accounts or passwords are built in.
+
+3. Log in as the administrator. In "User Management" create:
+     - an account with role "auditor"  (Read-Only / Auditor)
+     - optionally an account with role "user" (Standard User)
+   Standard Users can also register themselves from the login screen.
+
+4. Try it:
+     - As a Standard User: Upload File -> choose a file -> Encrypt & upload.
+       Then My Files -> select -> Download (integrity is verified first).
+     - As the Auditor: All Files (metadata only) and Audit Logs -> Verify audit chain.
+
+Data location: %LOCALAPPDATA%\FileSecure  (database, encrypted vault, audit key, logs)
+To reset: close the app and delete that folder.
+
+Passwords: at least 12 characters, 3 of lowercase/uppercase/digits/symbols.
+Allowed upload types: txt md csv pdf png jpg jpeg gif docx xlsx pptx odt ods (max 25 MiB).
