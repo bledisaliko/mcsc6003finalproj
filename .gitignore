@@ -15,7 +15,9 @@ __pycache__/
 
 # Packaging output
 build/
-dist/
+dist/*
+# The Windows build zip is published with the source on purpose
+!dist/FileSecure_Windows.zip
 
 # Submission archives (the final folder lives beside the project)
 submission/
